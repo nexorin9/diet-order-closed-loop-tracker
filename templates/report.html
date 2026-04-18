@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>饮食医嘱闭环追踪报告</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+      color: white;
+      padding: 24px 32px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    header .subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* KPI Cards */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border-left: 4px solid #1890ff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .kpi-card.success {
+      border-left-color: #52c41a;
+    }
+
+    .kpi-card.warning {
+      border-left-color: #faad14;
+    }
+
+    .kpi-card.danger {
+      border-left-color: #ff4d4f;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: #8c8c8c;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #262626;
+      line-height: 1.2;
+    }
+
+    .kpi-value.success { color: #52c41a; }
+    .kpi-value.warning { color: #faad14; }
+    .kpi-value.danger { color: #ff4d4f; }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: #8c8c8c;
+      margin-top: 4px;
+    }
+
+    /* Charts Section */
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .chart-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #262626;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+
+    /* Anomaly Table */
+    .table-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .table-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #262626;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .table-controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .table-controls input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 200px;
+    }
+
+    .table-controls select {
+      padding: 8px 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead {
+      background-color: #fafafa;
+      position: sticky;
+      top: 0;
+    }
+
+    th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: #262626;
+      border-bottom: 2px solid #e8e8e8;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    th:hover {
+      background-color: #f0f0f0;
+    }
+
+    th .sort-icon {
+      margin-left: 4px;
+      opacity: 0.4;
+    }
+
+    th.sorted .sort-icon {
+      opacity: 1;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      color: #595959;
+    }
+
+    tr:hover td {
+      background-color: #fafafa;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-critical {
+      background-color: #fff1f0;
+      color: #cf1322;
+    }
+
+    .badge-warning {
+      background-color: #fffbe6;
+      color: #d48806;
+    }
+
+    .badge-info {
+      background-color: #e6f7ff;
+      color: #096dd9;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .pagination-info {
+      font-size: 13px;
+      color: #8c8c8c;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pagination-buttons button {
+      padding: 6px 12px;
+      border: 1px solid #d9d9d9;
+      background: white;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pagination-buttons button:hover:not(:disabled) {
+      border-color: #1890ff;
+      color: #1890ff;
+    }
+
+    .pagination-buttons button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #8c8c8c;
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+
+      header {
+        padding: 16px 20px;
+      }
+
+      header h1 {
+        font-size: 20px;
+      }
+
+      .kpi-value {
+        font-size: 24px;
+      }
+
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-container {
+        height: 250px;
+      }
+    }
+
+    /* Loading State */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      color: #8c8c8c;
+    }
+
+    .loading::after {
+      content: '';
+      width: 24px;
+      height: 24px;
+      border: 3px solid #e8e8e8;
+      border-top-color: #1890ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* No Data State */
+    .no-data {
+      text-align: center;
+      padding: 40px;
+      color: #8c8c8c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="report-title">饮食医嘱闭环追踪报告</h1>
+      <div class="subtitle" id="report-subtitle">生成时间：加载中...</div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-row" id="kpi-cards">
+      <div class="kpi-card loading" id="kpi-total">
+        <div class="kpi-label">总记录数</div>
+        <div class="kpi-value">--</div>
+        <div class="kpi-sub">患者日期记录总数</div>
+      </div>
+      <div class="kpi-card success loading" id="kpi-execution">
+        <div class="kpi-label">整体执行率</div>
+        <div class="kpi-value success">--%</div>
+        <div class="kpi-sub">正常完成比例</div>
+      </div>
+      <div class="kpi-card warning loading" id="kpi-missed">
+        <div class="kpi-label">遗漏送餐率</div>
+        <div class="kpi-value warning">--%</div>
+        <div class="kpi-sub">有医嘱未送餐</div>
+      </div>
+      <div class="kpi-card danger loading" id="kpi-type-error">
+        <div class="kpi-label">类型错误率</div>
+        <div class="kpi-value danger">--%</div>
+        <div class="kpi-sub">饮食类型不匹配</div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-row">
+      <div class="chart-card">
+        <h2>科室执行率对比</h2>
+        <div class="chart-container">
+          <canvas id="deptChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h2>月度执行率趋势</h2>
+        <div class="chart-container">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anomaly Table -->
+    <section class="table-card">
+      <h2>异常记录明细</h2>
+      <div class="table-controls">
+        <input type="text" id="search-input" placeholder="搜索患者ID、科室...">
+        <select id="anomaly-filter">
+          <option value="">全部异常类型</option>
+          <option value="type_mismatch">饮食类型错误</option>
+          <option value="delivery_omission">遗漏送餐</option>
+          <option value="eating_omission">进食记录缺失</option>
+          <option value="multi_delivery">多送餐</option>
+          <option value="delivery_time_abnormal">时间异常</option>
+        </select>
+        <select id="severity-filter">
+          <option value="">全部严重程度</option>
+          <option value="error">严重</option>
+          <option value="warning">警告</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table id="anomalyTable">
+          <thead>
+            <tr>
+              <th data-sort="patient_id">患者ID <span class="sort-icon">↕</span></th>
+              <th data-sort="dept">科室 <span class="sort-icon">↕</span></th>
+              <th data-sort="date">日期 <span class="sort-icon">↕</span></th>
+              <th data-sort="anomaly_type">异常类型 <span class="sort-icon">↕</span></th>
+              <th data-sort="severity">严重程度 <span class="sort-icon">↕</span></th>
+              <th data-sort="details">详情</th>
+            </tr>
+          </thead>
+          <tbody id="anomaly-tbody">
+            <!-- Data will be populated by html_generator.ts -->
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div class="pagination-info" id="pagination-info">显示 0-0 条，共 0 条</div>
+        <div class="pagination-buttons">
+          <button id="prev-btn" disabled>上一页</button>
+          <button id="next-btn" disabled>下一页</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>饮食医嘱闭环追踪与执行率量化系统 | 由 diet-tracker CLI 生成</p>
+    </footer>
+  </div>
+
+  <!-- Chart.js Initialization Data (injected by html_generator.ts) -->
+  <script id="chart-data" type="application/json">
+{
+  "deptLabels": [],
+  "deptRates": [],
+  "monthLabels": [],
+  "monthRates": []
+}
+  </script>
+
+  <!-- KPI Data (injected by html_generator.ts) -->
+  <script id="kpi-data" type="application/json">
+{
+  "total": 0,
+  "executionRate": 0,
+  "missedDeliveryRate": 0,
+  "typeErrorRate": 0
+}
+  </script>
+
+  <!-- Anomaly Data (injected by html_generator.ts) -->
+  <script id="anomaly-data" type="application/json">
+[]
+  </script>
+
+  <script>
+    // Global state for table sorting and filtering
+    let allAnomalies = [];
+    let filteredAnomalies = [];
+    let currentPage = 1;
+    const pageSize = 20;
+    let sortColumn = 'date';
+    let sortDirection = 'desc';
+
+    // Initialize charts
+    function initCharts() {
+      const chartDataEl = document.getElementById('chart-data');
+      const data = JSON.parse(chartDataEl.textContent || '{}');
+
+      // Department Chart
+      const deptCtx = document.getElementById('deptChart').getContext('2d');
+      new Chart(deptCtx, {
+        type: 'bar',
+        data: {
+          labels: data.deptLabels || [],
+          datasets: [{
+            label: '执行率 (%)',
+            data: data.deptRates || [],
+            backgroundColor: data.deptRates.map(rate => {
+              if (rate >= 90) return 'rgba(82, 196, 26, 0.8)';
+              if (rate >= 70) return 'rgba(250, 173, 20, 0.8)';
+              return 'rgba(255, 77, 79, 0.8)';
+            }),
+            borderColor: 'transparent',
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `执行率: ${ctx.raw}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                callback: v => v + '%'
+              }
+            }
+          }
+        }
+      });
+
+      // Trend Chart
+      const trendCtx = document.getElementById('trendChart').getContext('2d');
+      new Chart(trendCtx, {
+        type: 'line',
+        data: {
+          labels: data.monthLabels || [],
+          datasets: [{
+            label: '执行率 (%)',
+            data: data.monthRates || [],
+            borderColor: '#1890ff',
+            backgroundColor: 'rgba(24, 144, 255, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 4,
+            pointBackgroundColor: '#1890ff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `执行率: ${ctx.raw}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: false,
+              min: 0,
+              max: 100,
+              ticks: {
+                callback: v => v + '%'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Initialize KPI cards
+    function initKPIs() {
+      const kpiDataEl = document.getElementById('kpi-data');
+      const data = JSON.parse(kpiDataEl.textContent || '{}');
+
+      const kpiTotal = document.getElementById('kpi-total');
+      const kpiExecution = document.getElementById('kpi-execution');
+      const kpiMissed = document.getElementById('kpi-missed');
+      const kpiTypeError = document.getElementById('kpi-type-error');
+
+      kpiTotal.classList.remove('loading');
+      kpiTotal.querySelector('.kpi-value').textContent = data.total || 0;
+
+      kpiExecution.classList.remove('loading');
+      const execRate = data.executionRate || 0;
+      kpiExecution.querySelector('.kpi-value').textContent = execRate.toFixed(1) + '%';
+      kpiExecution.querySelector('.kpi-value').className = 'kpi-value ' + getRateClass(execRate);
+
+      kpiMissed.classList.remove('loading');
+      const missedRate = data.missedDeliveryRate || 0;
+      kpiMissed.querySelector('.kpi-value').textContent = missedRate.toFixed(1) + '%';
+      kpiMissed.querySelector('.kpi-value').className = 'kpi-value ' + getRateClass(100 - missedRate);
+
+      kpiTypeError.classList.remove('loading');
+      const typeRate = data.typeErrorRate || 0;
+      kpiTypeError.querySelector('.kpi-value').textContent = typeRate.toFixed(1) + '%';
+      kpiTypeError.querySelector('.kpi-value').className = 'kpi-value ' + getRateClass(100 - typeRate);
+
+      // Update subtitle
+      const subtitle = document.getElementById('report-subtitle');
+      subtitle.textContent = '数据时间范围：' + (data.dateRange || '全部') + ' | 生成时间：' + new Date().toLocaleString('zh-CN');
+    }
+
+    function getRateClass(rate) {
+      if (rate >= 90) return 'success';
+      if (rate >= 70) return 'warning';
+      return 'danger';
+    }
+
+    // Table functions
+    function initTable() {
+      const anomalyDataEl = document.getElementById('anomaly-data');
+      allAnomalies = JSON.parse(anomalyDataEl.textContent || '[]');
+      filteredAnomalies = [...allAnomalies];
+
+      // Set up event listeners
+      document.getElementById('search-input').addEventListener('input', filterTable);
+      document.getElementById('anomaly-filter').addEventListener('change', filterTable);
+      document.getElementById('severity-filter').addEventListener('change', filterTable);
+
+      // Set up sort listeners
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => handleSort(th.dataset.sort));
+      });
+
+      document.getElementById('prev-btn').addEventListener('click', () => changePage(-1));
+      document.getElementById('next-btn').addEventListener('click', () => changePage(1));
+
+      renderTable();
+    }
+
+    function filterTable() {
+      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+      const anomalyType = document.getElementById('anomaly-filter').value;
+      const severity = document.getElementById('severity-filter').value;
+
+      filteredAnomalies = allAnomalies.filter(a => {
+        const matchesSearch = !searchTerm ||
+          a.patient_id?.toLowerCase().includes(searchTerm) ||
+          a.dept?.toLowerCase().includes(searchTerm) ||
+          a.date?.toLowerCase().includes(searchTerm);
+        const matchesType = !anomalyType || a.anomaly_type === anomalyType;
+        const matchesSeverity = !severity || a.severity === severity;
+        return matchesSearch && matchesType && matchesSeverity;
+      });
+
+      currentPage = 1;
+      renderTable();
+    }
+
+    function handleSort(column) {
+      if (sortColumn === column) {
+        sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortColumn = column;
+        sortDirection = 'asc';
+      }
+
+      // Update header styles
+      document.querySelectorAll('th').forEach(th => {
+        th.classList.remove('sorted');
+        th.querySelector('.sort-icon').textContent = '↕';
+      });
+
+      const currentTh = document.querySelector(`th[data-sort="${column}"]`);
+      currentTh.classList.add('sorted');
+      currentTh.querySelector('.sort-icon').textContent = sortDirection === 'asc' ? '↑' : '↓';
+
+      // Sort data
+      filteredAnomalies.sort((a, b) => {
+        let aVal = a[column];
+        let bVal = b[column];
+
+        if (typeof aVal === 'string') {
+          aVal = aVal.toLowerCase();
+          bVal = bVal.toLowerCase();
+        }
+
+        if (aVal < bVal) return sortDirection === 'asc' ? -1 : 1;
+        if (aVal > bVal) return sortDirection === 'asc' ? 1 : -1;
+        return 0;
+      });
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('anomaly-tbody');
+      const start = (currentPage - 1) * pageSize;
+      const end = Math.min(start + pageSize, filteredAnomalies.length);
+      const pageData = filteredAnomalies.slice(start, end);
+
+      if (pageData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="no-data">暂无异常记录</td></tr>';
+      } else {
+        tbody.innerHTML = pageData.map(a => `
+          <tr>
+            <td><strong>${escapeHtml(a.patient_id || '')}</strong></td>
+            <td>${escapeHtml(a.dept || '')}</td>
+            <td>${escapeHtml(a.date || '')}</td>
+            <td><span class="badge badge-${getAnomalyBadgeClass(a.anomaly_type)}">${escapeHtml(getAnomalyTypeName(a.anomaly_type))}</span></td>
+            <td><span class="badge badge-${getSeverityBadgeClass(a.severity)}">${escapeHtml(getSeverityLabel(a.severity))}</span></td>
+            <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(a.description || '')}">${escapeHtml(a.description || '')}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Update pagination
+      document.getElementById('pagination-info').textContent =
+        `显示 ${start + 1}-${end} 条，共 ${filteredAnomalies.length} 条`;
+      document.getElementById('prev-btn').disabled = currentPage === 1;
+      document.getElementById('next-btn').disabled = end >= filteredAnomalies.length;
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderTable();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function getAnomalyTypeName(type) {
+      const names = {
+        'type_mismatch': '类型错误',
+        'delivery_omission': '遗漏送餐',
+        'eating_omission': '进食缺失',
+        'multi_delivery': '多送餐',
+        'delivery_time_abnormal': '时间异常'
+      };
+      return names[type] || type;
+    }
+
+    function getAnomalyBadgeClass(type) {
+      const classes = {
+        'type_mismatch': 'warning',
+        'delivery_omission': 'critical',
+        'eating_omission': 'warning',
+        'multi_delivery': 'info',
+        'delivery_time_abnormal': 'info'
+      };
+      return classes[type] || 'info';
+    }
+
+    function getSeverityBadgeClass(severity) {
+      const classes = {
+        'error': 'critical',
+        'warning': 'warning',
+        'normal': 'info'
+      };
+      return classes[severity] || 'info';
+    }
+
+    function getSeverityLabel(severity) {
+      const labels = {
+        'error': '严重',
+        'warning': '警告',
+        'normal': '正常'
+      };
+      return labels[severity] || severity;
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', () => {
+      initKPIs();
+      initCharts();
+      initTable();
+    });
+  </script>
+</body>
+</html>

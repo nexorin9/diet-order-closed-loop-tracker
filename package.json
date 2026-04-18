@@ -1,0 +1,28 @@
+{
+  "name": "diet-order-closed-loop-tracker",
+  "version": "1.0.0",
+  "description": "饮食医嘱闭环追踪与执行率量化系统 —— 对接HIS饮食医嘱、营养科订餐系统和护理记录，构建「饮食医嘱→送餐确认→实际进食」三节点闭环追踪，检测饮食类型错误、遗漏送餐、进食记录缺失等异常，输出科室执行率仪表盘和整改清单，支持CLI和HTML可视化看板。",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "cli": "tsx src/ts/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.15.0",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "js-yaml": "^4.1.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.6.0"
+  }
+}

@@ -1,0 +1,210 @@
+[
+  {
+    "patient_id": "P0001",
+    "delivery_time": "2026-04-17T07:16:00",
+    "diet_type": "低盐饮食",
+    "meal_type": "night",
+    "delivery_id": "DEL_P0001_20260417_night",
+    "dept": "心内科"
+  },
+  {
+    "patient_id": "P0001",
+    "delivery_time": "2026-04-18T07:21:00",
+    "diet_type": "普食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0001_20260418_dinner",
+    "dept": "心内科"
+  },
+  {
+    "patient_id": "P0002",
+    "delivery_time": "2026-04-17T07:25:00",
+    "diet_type": "低盐饮食",
+    "meal_type": "lunch",
+    "delivery_id": "DEL_P0002_20260417_lunch",
+    "dept": "神经内科"
+  },
+  {
+    "patient_id": "P0002",
+    "delivery_time": "2026-04-17T07:29:00",
+    "diet_type": "普食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0002_20260417_dinner",
+    "dept": "神经内科"
+  },
+  {
+    "patient_id": "P0002",
+    "delivery_time": "2026-04-17T07:15:00",
+    "diet_type": "半流质饮食",
+    "meal_type": "night",
+    "delivery_id": "DEL_P0002_20260417_night",
+    "dept": "神经内科"
+  },
+  {
+    "patient_id": "P0002",
+    "delivery_time": "2026-04-18T07:24:00",
+    "diet_type": "普食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0002_20260418_dinner",
+    "dept": "神经内科"
+  },
+  {
+    "patient_id": "P0002",
+    "delivery_time": "2026-04-18T07:30:00",
+    "diet_type": "普食",
+    "meal_type": "breakfast",
+    "delivery_id": "DEL_P0002_20260418_breakfast",
+    "dept": "神经内科"
+  },
+  {
+    "patient_id": "P0002",
+    "delivery_time": "2026-04-18T07:15:00",
+    "diet_type": "高蛋白饮食",
+    "meal_type": "night",
+    "delivery_id": "DEL_P0002_20260418_night",
+    "dept": "神经内科"
+  },
+  {
+    "patient_id": "P0003",
+    "delivery_time": "2026-04-17T07:18:00",
+    "diet_type": "普食",
+    "meal_type": "breakfast",
+    "delivery_id": "DEL_P0003_20260417_breakfast",
+    "dept": "呼吸内科"
+  },
+  {
+    "patient_id": "P0003",
+    "delivery_time": "2026-04-17T07:21:00",
+    "diet_type": "高蛋白饮食",
+    "meal_type": "lunch",
+    "delivery_id": "DEL_P0003_20260417_lunch",
+    "dept": "呼吸内科"
+  },
+  {
+    "patient_id": "P0004",
+    "delivery_time": "2026-04-17T07:18:00",
+    "diet_type": "糖尿病饮食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0004_20260417_dinner_1",
+    "dept": "老年病科"
+  },
+  {
+    "patient_id": "P0004",
+    "delivery_time": "2026-04-17T07:38:00",
+    "diet_type": "糖尿病饮食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0004_20260417_dinner_2",
+    "dept": "老年病科"
+  },
+  {
+    "patient_id": "P0004",
+    "delivery_time": "2026-04-18T07:23:00",
+    "diet_type": "高蛋白饮食",
+    "meal_type": "lunch",
+    "delivery_id": "DEL_P0004_20260418_lunch",
+    "dept": "老年病科"
+  },
+  {
+    "patient_id": "P0005",
+    "delivery_time": "2026-04-17T07:24:00",
+    "diet_type": "半流质饮食",
+    "meal_type": "breakfast",
+    "delivery_id": "DEL_P0005_20260417_breakfast",
+    "dept": "消化内科"
+  },
+  {
+    "patient_id": "P0006",
+    "delivery_time": "2026-04-17T07:21:00",
+    "diet_type": "低脂饮食",
+    "meal_type": "breakfast",
+    "delivery_id": "DEL_P0006_20260417_breakfast",
+    "dept": "肿瘤内科"
+  },
+  {
+    "patient_id": "P0006",
+    "delivery_time": "2026-04-18T07:22:00",
+    "diet_type": "半流质饮食",
+    "meal_type": "night",
+    "delivery_id": "DEL_P0006_20260418_night",
+    "dept": "肿瘤内科"
+  },
+  {
+    "patient_id": "P0007",
+    "delivery_time": "2026-04-17T07:30:00",
+    "diet_type": "高蛋白饮食",
+    "meal_type": "lunch",
+    "delivery_id": "DEL_P0007_20260417_lunch",
+    "dept": "神经内科"
+  },
+  {
+    "patient_id": "P0007",
+    "delivery_time": "2026-04-17T07:30:00",
+    "diet_type": "低盐饮食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0007_20260417_dinner",
+    "dept": "神经内科"
+  },
+  {
+    "patient_id": "P0008",
+    "delivery_time": "2026-04-17T07:15:00",
+    "diet_type": "低蛋白饮食",
+    "meal_type": "night",
+    "delivery_id": "DEL_P0008_20260417_night",
+    "dept": "老年病科"
+  },
+  {
+    "patient_id": "P0008",
+    "delivery_time": "2026-04-18T07:30:00",
+    "diet_type": "低盐饮食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0008_20260418_dinner",
+    "dept": "老年病科"
+  },
+  {
+    "patient_id": "P0009",
+    "delivery_time": "2026-04-17T07:29:00",
+    "diet_type": "半流质饮食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0009_20260417_dinner",
+    "dept": "肿瘤内科"
+  },
+  {
+    "patient_id": "P0009",
+    "delivery_time": "2026-04-17T07:18:00",
+    "diet_type": "流质饮食",
+    "meal_type": "breakfast",
+    "delivery_id": "DEL_P0009_20260417_breakfast",
+    "dept": "肿瘤内科"
+  },
+  {
+    "patient_id": "P0009",
+    "delivery_time": "2026-04-17T07:17:00",
+    "diet_type": "流质饮食",
+    "meal_type": "night",
+    "delivery_id": "DEL_P0009_20260417_night",
+    "dept": "肿瘤内科"
+  },
+  {
+    "patient_id": "P0009",
+    "delivery_time": "2026-04-18T07:29:00",
+    "diet_type": "低盐饮食",
+    "meal_type": "lunch",
+    "delivery_id": "DEL_P0009_20260418_lunch",
+    "dept": "肿瘤内科"
+  },
+  {
+    "patient_id": "P0010",
+    "delivery_time": "2026-04-17T07:27:00",
+    "diet_type": "半流质饮食",
+    "meal_type": "dinner",
+    "delivery_id": "DEL_P0010_20260417_dinner",
+    "dept": "内分泌科"
+  },
+  {
+    "patient_id": "P0010",
+    "delivery_time": "2026-04-17T07:25:00",
+    "diet_type": "低蛋白饮食",
+    "meal_type": "night",
+    "delivery_id": "DEL_P0010_20260417_night",
+    "dept": "内分泌科"
+  }
+]

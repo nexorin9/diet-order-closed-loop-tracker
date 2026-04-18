@@ -1,0 +1,146 @@
+[
+  {
+    "patient_id": "P0001",
+    "record_time": "2026-04-18T07:41:00",
+    "ate": true,
+    "eating_ratio": 0.75,
+    "meal_type": "dinner",
+    "record_id": "EAT_P0001_20260418_dinner"
+  },
+  {
+    "patient_id": "P0002",
+    "record_time": "2026-04-17T07:40:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "dinner",
+    "record_id": "EAT_P0002_20260417_dinner"
+  },
+  {
+    "patient_id": "P0002",
+    "record_time": "2026-04-17T07:35:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "night",
+    "record_id": "EAT_P0002_20260417_night"
+  },
+  {
+    "patient_id": "P0002",
+    "record_time": "2026-04-18T07:41:00",
+    "ate": true,
+    "eating_ratio": 0.75,
+    "meal_type": "dinner",
+    "record_id": "EAT_P0002_20260418_dinner"
+  },
+  {
+    "patient_id": "P0002",
+    "record_time": "2026-04-18T07:31:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "night",
+    "record_id": "EAT_P0002_20260418_night"
+  },
+  {
+    "patient_id": "P0003",
+    "record_time": "2026-04-17T07:37:00",
+    "ate": true,
+    "eating_ratio": 0.5,
+    "meal_type": "breakfast",
+    "record_id": "EAT_P0003_20260417_breakfast"
+  },
+  {
+    "patient_id": "P0003",
+    "record_time": "2026-04-17T07:31:00",
+    "ate": true,
+    "eating_ratio": 0.75,
+    "meal_type": "lunch",
+    "record_id": "EAT_P0003_20260417_lunch"
+  },
+  {
+    "patient_id": "P0004",
+    "record_time": "2026-04-17T07:57:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "dinner",
+    "record_id": "EAT_P0004_20260417_dinner"
+  },
+  {
+    "patient_id": "P0004",
+    "record_time": "2026-04-18T07:40:00",
+    "ate": true,
+    "eating_ratio": 0.75,
+    "meal_type": "lunch",
+    "record_id": "EAT_P0004_20260418_lunch"
+  },
+  {
+    "patient_id": "P0005",
+    "record_time": "2026-04-17T07:38:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "breakfast",
+    "record_id": "EAT_P0005_20260417_breakfast"
+  },
+  {
+    "patient_id": "P0007",
+    "record_time": "2026-04-17T07:40:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "lunch",
+    "record_id": "EAT_P0007_20260417_lunch"
+  },
+  {
+    "patient_id": "P0008",
+    "record_time": "2026-04-17T07:31:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "night",
+    "record_id": "EAT_P0008_20260417_night"
+  },
+  {
+    "patient_id": "P0008",
+    "record_time": "2026-04-18T07:42:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "dinner",
+    "record_id": "EAT_P0008_20260418_dinner"
+  },
+  {
+    "patient_id": "P0009",
+    "record_time": "2026-04-17T07:47:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "dinner",
+    "record_id": "EAT_P0009_20260417_dinner"
+  },
+  {
+    "patient_id": "P0009",
+    "record_time": "2026-04-17T07:38:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "breakfast",
+    "record_id": "EAT_P0009_20260417_breakfast"
+  },
+  {
+    "patient_id": "P0009",
+    "record_time": "2026-04-17T07:27:00",
+    "ate": true,
+    "eating_ratio": 0.75,
+    "meal_type": "night",
+    "record_id": "EAT_P0009_20260417_night"
+  },
+  {
+    "patient_id": "P0009",
+    "record_time": "2026-04-18T07:49:00",
+    "ate": true,
+    "eating_ratio": 1.0,
+    "meal_type": "lunch",
+    "record_id": "EAT_P0009_20260418_lunch"
+  },
+  {
+    "patient_id": "P0010",
+    "record_time": "2026-04-17T07:38:00",
+    "ate": true,
+    "eating_ratio": 0.75,
+    "meal_type": "night",
+    "record_id": "EAT_P0010_20260417_night"
+  }
+]

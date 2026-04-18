@@ -1,0 +1,42 @@
+# Environment
+.env
+.venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+
+# Logs
+logs/
+*.log
+
+# Node
+node_modules/
+
+# Project specific
+data/output/
+data/*.json
+!data/mock_orders.json
+!data/mock_deliveries.json
+!data/mock_eating_records.json
+
+# Score
+score.json
+
+# OS
+.DS_Store
+Thumbs.db

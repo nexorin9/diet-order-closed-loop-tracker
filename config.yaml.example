@@ -1,0 +1,84 @@
+# 饮食医嘱闭环追踪系统 - 配置文件示例
+# 复制此文件为 config.yaml 并修改相应配置
+
+# 时间窗口配置（分钟）
+time_windows:
+  # 送餐须在医嘱后 0-order_to_delivery_max 分钟内
+  order_to_delivery_min: 0
+  order_to_delivery_max: 45
+  # 进食记录须在送餐后 0-delivery_to_eating_max 分钟内
+  delivery_to_eating_min: 0
+  delivery_to_eating_max: 30
+
+# 饮食类型映射（编码 → 名称）
+diet_type_mapping:
+  # 标准饮食
+  standard: "标准饮食"
+  soft: "软食"
+  liquid: "流质"
+  semi_liquid: "半流质"
+  # 治疗饮食
+  diabetic: "糖尿病饮食"
+  low_salt: "低盐饮食"
+  low_fat: "低脂饮食"
+  low_protein: "低蛋白饮食"
+  renal: "肾病患者饮食"
+  # 特殊
+  npo: "禁食"
+  custom: "自定义饮食"
+
+# 科室名称映射（编码 → 标准名称）
+dept_mapping:
+  endocrine: "内分泌科"
+  cardiology: "心内科"
+  nephrology: "肾内科"
+  gastroenterology: "消化内科"
+  oncology: "肿瘤科"
+  neurology: "神经内科"
+  respiratory: "呼吸内科"
+  general_surgery: "普通外科"
+
+# 科室列表（用于数据验证）
+dept_list:
+  - "内分泌科"
+  - "心内科"
+  - "肾内科"
+  - "消化内科"
+  - "肿瘤科"
+  - "神经内科"
+  - "呼吸内科"
+  - "普通外科"
+
+# 饮食类型列表（用于数据验证）
+diet_type_list:
+  - "标准饮食"
+  - "软食"
+  - "流质"
+  - "半流质"
+  - "糖尿病饮食"
+  - "低盐饮食"
+  - "低脂饮食"
+  - "低蛋白饮食"
+  - "肾病患者饮食"
+  - "禁食"
+  - "自定义饮食"
+
+# 异常阈值配置
+anomaly_thresholds:
+  # 执行率低于此值视为警告（百分比）
+  execution_rate_warning: 70
+  # 执行率低于此值视为错误（百分比）
+  execution_rate_error: 50
+  # 遗漏送餐率高于此值视为警告（百分比）
+  missed_delivery_warning: 10
+  # 饮食类型错误率高于此值视为警告（百分比）
+  type_error_warning: 15
+
+# 输出配置
+output:
+  # 默认输出目录
+  default_output_dir: "output"
+  # HTML报告模板路径
+  html_template: "templates/report.html"
+  # 是否在控制台显示彩色输出
+  color_output: true
